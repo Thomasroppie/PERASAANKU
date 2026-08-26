@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f7;
+    color: #444;
+}
+
+/* =========================
+   OPENING
+========================= */
+
+.opening {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6df,
+        #fff5f7
+    );
+
+    z-index: 100;
+}
+
+.opening-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+
+    animation: floating 2s infinite;
+}
+
+.opening h1 {
+    margin-top: 20px;
+    font-size: 40px;
+}
+
+.opening p {
+    margin: 15px 0 25px;
+    color: #777;
+}
+
+button {
+    border: none;
+
+    background: #ff6b81;
+    color: white;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 60px 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.heart {
+    font-size: 90px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+
+    line-height: 1.8;
+
+    color: #777;
+}
+
+/* =========================
+   FOTO
+========================= */
+
+.photos {
+    text-align: center;
+
+    padding: 50px 0;
+}
+
+.photos h2 {
+    margin-bottom: 30px;
+}
+
+.photo-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.photo-container img {
+    width: 100%;
+    height: 280px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.12);
+
+    transition: 0.4s;
+}
+
+.photo-container img:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* =========================
+   MUSIC
+========================= */
+
+.music {
+    text-align: center;
+
+    margin: 50px 0;
+
+    padding: 35px 20px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+}
+
+.music h2 {
+    margin-bottom: 15px;
+}
+
+.music p {
+    color: #777;
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+audio {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter {
+    padding: 60px 0;
+}
+
+.letter h2 {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.letter-box {
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+
+    line-height: 1.9;
+}
+
+.letter-box p {
+    margin-bottom: 20px;
+}
+
+.highlight {
+    text-align: center;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    color: #ff5c75;
+}
+
+/* =========================
+   ENDING
+========================= */
+
+.ending {
+    text-align: center;
+
+    padding: 80px 20px;
+}
+
+.big-heart {
+    font-size: 90px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.ending h2 {
+    margin: 20px 0 10px;
+}
+
+.ending p {
+    color: #888;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-heart {
+    position: fixed;
+
+    bottom: -30px;
+
+    font-size: 20px;
+
+    pointer-events: none;
+
+    animation: fly 5s linear forwards;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+}
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+@keyframes fly {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-100vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+
+}
+
+/* =========================
+   HP
+========================= */
+
+@media (max-width: 600px) {
+
+    .opening h1 {
+        font-size: 32px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .photo-container {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-container img {
+        height: 350px;
+    }
+
+    .letter-box {
+        padding: 25px;
+    }
+
+    .highlight {
+        font-size: 23px;
+    }
+
+}
